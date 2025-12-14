@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<!-- saved from url=(0049)file:///C:/Users/lenno/Downloads/index%20(7).html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lennox Thoma – Futuristic Portfolio</title>
+<link href="./thoma.CIS1102-finalprojectportfoliosample_files/all.min.css" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+/* ---------- Body & Particles ---------- */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #0d0d0d;
+    color: #fff;
+    overflow-x: hidden;
+    position: relative;
+}
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* ---------- Glow Animation ---------- */
+@keyframes glow {
+    0%,100% { text-shadow: 0 0 10px #00f6ff, 0 0 20px #00f6ff, 0 0 30px #00f6ff; }
+    50% { text-shadow: 0 0 20px #00ffff, 0 0 30px #00ffff, 0 0 40px #00ffff; }
+}
+
+/* ---------- Header ---------- */
+header {
+    text-align: center;
+    padding: 70px 20px;
+    background: linear-gradient(45deg, #111, #1f1f1f);
+    box-shadow: 0 0 50px #00f6ff;
+}
+header h1 {
+    font-size: 3.5em;
+    color: #00f6ff;
+    animation: glow 2s infinite;
+}
+header p {
+    font-size: 1.1em;
+    color: #a0a0a0;
+    margin: 5px 0;
+}
+header .contact-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 25px;
+    border: 2px solid #00f6ff;
+    border-radius: 8px;
+    color: #00f6ff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+header .contact-btn:hover {
+    background: #00f6ff;
+    color: #0d0d0d;
+    box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff;
+}
+
+/* ---------- Navigation ---------- */
+nav {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.85);
+    padding: 20px;
+    border-left: 3px solid #00f6ff;
+    border-radius: 10px 0 0 10px;
+    z-index: 10;
+}
+nav h3 {
+    margin-top: 0;
+    color: #00f6ff;
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #00f6ff;
+}
+nav a {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+    text-decoration: none;
+    color: #fff;
+    padding: 5px;
+    transition: all 0.3s;
+    font-weight: bold;
+}
+nav a i {
+    margin-right: 10px;
+    color: #00f6ff;
+}
+nav a:hover {
+    color: #00ffff;
+    text-shadow: 0 0 15px #00ffff;
+    transform: translateX(-5px);
+}
+
+/* ---------- Container ---------- */
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* ---------- Section Boxes ---------- */
+section {
+    padding: 50px 30px;
+    margin-bottom: 50px;
+    border-radius: 15px;
+    background: rgba(0,0,0,0.7);
+    box-shadow: 0 0 30px #00f6ff33;
+    transition: transform 0.5s, box-shadow 0.5s, opacity 1s ease;
+    opacity: 0;
+    transform: translateY(30px);
+}
+section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+section:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 50px #00ffff66, 0 0 100px #00ffff33;
+}
+section h2 {
+    font-size: 2.5em;
+    color: #00f6ff;
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #00f6ff;
+}
+section h2 i {
+    margin-right: 15px;
+    color: #00f6ff;
+}
+
+/* ---------- Lists ---------- */
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+ul li {
+    margin-bottom: 15px;
+    padding-left: 30px;
+    position: relative;
+    font-size: 1.15em;
+}
+ul li::before {
+    content: "\f058";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    color: #00f6ff;
+    text-shadow: 0 0 5px #00f6ff;
+}
+
+/* ---------- Paragraphs ---------- */
+p {
+    line-height: 1.8;
+    font-size: 1.15em;
+    color: #ccc;
+}
+
+/* ---------- Project Cards ---------- */
+.project-card {
+    background: rgba(0,0,0,0.85);
+    border: 2px solid #00f6ff;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 50px #00ffff, 0 0 100px #00ffff66;
+}
+.project-card h3 {
+    margin-top: 0;
+    color: #00ffff;
+    font-size: 1.8em;
+}
+.project-card p {
+    font-size: 1.1em;
+    color: #ccc;
+}
+.project-card a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 20px;
+    border: 2px solid #00ffff;
+    border-radius: 8px;
+    color: #00ffff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.project-card a:hover {
+    background: #00ffff;
+    color: #0d0d0d;
+    box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff;
+}
+
+/* ---------- Avatar ---------- */
+.avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid #00f6ff;
+    margin: 20px auto;
+    display: block;
+    box-shadow: 0 0 30px #00ffff;
+    animation: glow 2s infinite;
+}
+
+/* ---------- Smooth Scroll ---------- */
+html {
+    scroll-behavior: smooth;
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles" width="1536" height="730"></canvas>
+
+<header>
+    <h1><i class="fas fa-laptop-code"></i> Lennox Thoma</h1>
+    <p>Email: lennoxsthoma@gmail.com | Phone: +63 912 345 6789</p>
+    <p>San Carlos University | BS Computer Science, First Year</p>
+    <a href="mailto:lennoxsthoma@gmail.com" class="contact-btn"><i class="fas fa-envelope"></i> Contact Me</a>
+</header>
+
+<nav>
+    <h3>Sections</h3>
+    <a href="file:///C:/Users/lenno/Downloads/index%20(7).html#about"><i class="fas fa-user"></i> About Me</a>
+    <a href="file:///C:/Users/lenno/Downloads/index%20(7).html#data"><i class="fas fa-database"></i> Data &amp; Knowledge</a>
+    <a href="file:///C:/Users/lenno/Downloads/index%20(7).html#cs-areas"><i class="fas fa-brain"></i> CS Areas</a>
+    <a href="file:///C:/Users/lenno/Downloads/index%20(7).html#systems"><i class="fas fa-server"></i> Computer Systems</a>
+    <a href="file:///C:/Users/lenno/Downloads/index%20(7).html#algorithm"><i class="fas fa-project-diagram"></i> Algorithms</a>
+    <a href="file:///C:/Users/lenno/Downloads/index%20(7).html#numbers"><i class="fas fa-calculator"></i> Number Systems</a>
+    <a href="file:///C:/Users/lenno/Downloads/index%20(7).html#software"><i class="fas fa-file-code"></i> Software</a>
+    <a href="file:///C:/Users/lenno/Downloads/index%20(7).html#hardware"><i class="fas fa-microchip"></i> IPOS Hardware</a>
+    <a href="file:///C:/Users/lenno/Downloads/index%20(7).html#utility"><i class="fas fa-tools"></i> Utility Software</a>
+    <a href="file:///C:/Users/lenno/Downloads/index%20(7).html#databases"><i class="fas fa-book"></i> Databases</a>
+    <a href="file:///C:/Users/lenno/Downloads/index%20(7).html#networks"><i class="fas fa-network-wired"></i> Networks</a>
+    <a href="file:///C:/Users/lenno/Downloads/index%20(7).html#ethics"><i class="fas fa-shield-alt"></i> Security &amp; Ethics</a>
+    <a href="file:///C:/Users/lenno/Downloads/index%20(7).html#html-css"><i class="fab fa-html5"></i> HTML &amp; CSS</a>
+    <a href="file:///C:/Users/lenno/Downloads/index%20(7).html#future"><i class="fas fa-robot"></i> Future of Computing</a>
+</nav>
+
+<div class="container">
+
+<!-- About Me -->
+<section id="about" class="visible">
+    <h2><i class="fas fa-user"></i> About Me</h2>
+    <img src="./thoma.CIS1102-finalprojectportfoliosample_files/150" alt="Lennox Thoma" class="avatar">
+    <p>Hello! I’m <strong>Lennox Thoma</strong>, a passionate first-year BS Computer Science student at San Carlos University. I love exploring technology, coding, and designing creative solutions to real-world problems. My goal is to become a skilled software developer and AI engineer, combining logical problem-solving with innovative thinking.</p>
+    <p>In my free time, I work on small coding projects, web development, and data analysis experiments. I’m eager to contribute to projects that challenge my skills and expand my knowledge in software engineering, AI, and cybersecurity. Welcome to my portfolio, where I showcase my journey, projects, and vision for the future of technology.</p>
+</section>
+
+<!-- Data Section -->
+<section id="data" class="visible">
+    <h2><i class="fas fa-database"></i> Data, Information &amp; Knowledge</h2>
+    <p>Data is raw facts collected from any source: numbers, clicks, sensor readings. When processed and structured, data becomes information, like website traffic stats or weather reports. Knowledge is when information is interpreted and applied, like predicting weather patterns for safety or planning resource allocation. This process enables AI predictions, business intelligence, and informed decision-making, forming the foundation of modern computing.</p>
+</section>
+
+<!-- CS Areas -->
+<section id="cs-areas" class="visible">
+    <h2><i class="fas fa-brain"></i> Computer Science Areas</h2>
+    <p>Computer Science spans many domains: <strong>Artificial Intelligence (AI)</strong> creates intelligent systems that learn and reason; <strong>Cybersecurity</strong> protects systems and data from threats; <strong>Software Engineering</strong> ensures reliable, maintainable code; <strong>Data Science</strong> extracts actionable insights from data. Each area contributes to societal progress, innovation, and the digital transformation of industries worldwide.</p>
+</section>
+
+<!-- Computer Systems -->
+<section id="systems" class="visible">
+    <h2><i class="fas fa-server"></i> Uses of Computer Systems</h2>
+    <p>Computer systems power healthcare, finance, education, entertainment, and more. Hospitals use systems for patient records and telemedicine; banks handle transactions securely; schools use e-learning platforms. Computers enhance productivity, automate repetitive tasks, and connect people globally, transforming daily life and work environments.</p>
+</section>
+
+<!-- Algorithms -->
+<section id="algorithm" class="visible">
+    <h2><i class="fas fa-project-diagram"></i> Algorithm, Pseudocode &amp; Flowchart</h2>
+    <p>Algorithms are step-by-step solutions for problem-solving. Pseudocode is a textual outline, while flowcharts visualize processes. For example, a vending machine algorithm guides selection, payment, and dispensing logic. Properly structured algorithms form the backbone of efficient software development and automation.</p>
+</section>
+
+<!-- Number Systems -->
+<section id="numbers" class="visible">
+    <h2><i class="fas fa-calculator"></i> Number Systems</h2>
+    <p>Computers use binary (0/1) for operations. Humans use decimal (0-9), and hexadecimal simplifies memory addressing. Example: 25 in decimal → 11001 in binary → 19 in hex. Understanding number systems is essential for programming, debugging, and circuit design.</p>
+</section>
+
+<!-- Software -->
+<section id="software" class="visible">
+    <h2><i class="fas fa-file-code"></i> Software Concepts</h2>
+    <p>General-purpose software like MS Word or Chrome serves many tasks; specific-purpose software like payroll systems focuses on one task. Both increase productivity, efficiency, and specialized performance for various users and industries.</p>
+</section>
+
+<!-- Hardware -->
+<section id="hardware">
+    <h2><i class="fas fa-microchip"></i> IPOS Hardware</h2>
+    <p>The IPOS cycle involves Input devices (keyboard, mouse), Processors (CPU), Output devices (monitor, printer), and Storage (HDD/SSD). Understanding hardware allows optimization of system performance and effective software-hardware interaction.</p>
+</section>
+
+<!-- Utility Software -->
+<section id="utility">
+    <h2><i class="fas fa-tools"></i> Utility Software</h2>
+    <ul>
+        <li><strong>Antivirus:</strong> Protects data and systems from malware.</li>
+        <li><strong>Backup Tools:</strong> Ensure recovery from failures.</li>
+        <li><strong>File Compression:</strong> Saves space, allows faster transfers.</li>
+    </ul>
+</section>
+
+<!-- Databases -->
+<section id="databases">
+    <h2><i class="fas fa-book"></i> Databases</h2>
+    <p>Databases organize and store data efficiently. Example: A library database tracks books, authors, and borrowers. Databases improve retrieval, reduce redundancy, and enable powerful queries for decision-making and analytics.</p>
+</section>
+
+<!-- Networks -->
+<section id="networks">
+    <h2><i class="fas fa-network-wired"></i> Computer Networks</h2>
+    <p>Networks connect devices: topologies include Star (centralized), Mesh (redundant), Bus (simple). LAN, WAN, and MAN networks connect computers over various distances. Tools like routers and switches maintain connectivity and reliability.</p>
+</section>
+
+<!-- Security & Ethics -->
+<section id="ethics">
+    <h2><i class="fas fa-shield-alt"></i> Security &amp; Ethics</h2>
+    <p>IT ethics cover privacy, intellectual property, and cybersecurity. Following the IT Code of Ethics ensures responsible, secure, and trustworthy technology use, balancing innovation with user safety and rights.</p>
+</section>
+
+<!-- HTML & CSS -->
+<section id="html-css">
+    <h2><i class="fab fa-html5"></i> HTML &amp; CSS</h2>
+    <p>HTML structures web content; CSS styles it for aesthetics and readability. Together, they create visually appealing, functional websites for portfolios, projects, and online presence.</p>
+</section>
+
+<!-- Future of Computing -->
+<section id="future">
+    <h2><i class="fas fa-robot"></i> Future of Computing</h2>
+    <p>Generative AI and data analytics transform industries by generating solutions, analyzing trends, and automating tasks. Ethical concerns include bias and privacy. Future tech will enhance healthcare, education, and research, shaping the next era of innovation.</p>
+</section>
+
+</div>
+
+<!-- ---------- Particle Script ---------- -->
+<script>
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let particlesArray;
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+class Particle {
+    constructor(){
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random()*2 + 1;
+        this.speedX = Math.random()*1 - 0.5;
+        this.speedY = Math.random()*1 - 0.5;
+    }
+    update(){
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if(this.x > canvas.width) this.x = 0;
+        if(this.x < 0) this.x = canvas.width;
+        if(this.y > canvas.height) this.y = 0;
+        if(this.y < 0) this.y = canvas.height;
+    }
+    draw(){
+        ctx.fillStyle = 'rgba(0,255,255,0.7)';
+        ctx.beginPath();
+        ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+        ctx.fill();
+    }
+}
+function init(){
+    particlesArray = [];
+    for(let i=0;i<150;i++){
+        particlesArray.push(new Particle());
+    }
+}
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(let i=0;i<particlesArray.length;i++){
+        particlesArray[i].update();
+        particlesArray[i].draw();
+    }
+    requestAnimationFrame(animate);
+}
+init();
+animate();
+
+/* ---------- Scroll Animation ---------- */
+const sections = document.querySelectorAll('section');
+window.addEventListener('scroll', () => {
+    const scrollY = window.pageYOffset;
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 300;
+        if(scrollY > sectionTop){
+            section.classList.add('visible');
+        }
+    });
+});
+</script>
+
+
+</body></html>
